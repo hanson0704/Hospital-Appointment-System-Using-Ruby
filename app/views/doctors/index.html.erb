@@ -1,0 +1,64 @@
+<div class="flex justify-between items-center mb-6">
+  <h1 class="text-2xl font-bold text-gray-800">Our Doctors</h1>
+</div>
+
+<!-- Filter by Specialization -->
+<div class="mb-6">
+  <%= form_with url: doctors_path, method: :get, local: true, class: "flex gap-3" do |f| %>
+    <%= f.select :specialization,
+        [["All Specializations", ""]] + @specializations.map { |s| [s, s] },
+        { selected: params[:specialization] },
+        class: "px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+    <%= f.submit "Filter",
+        class: "bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 cursor-pointer" %>
+    <%= link_to "Clear", doctors_path, class: "px-4 py-2 border rounded-lg hover:bg-gray-50" %>
+  <% end %>
+</div>
+
+<!-- Doctors Grid -->
+<% if @doctors.any? %>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <% @doctors.each do |doctor| %>
+      <div class="bg-white rounded-xl shadow p-6 hover:shadow-md transition">
+        <div class="flex items-center gap-4 mb-4">
+          <div class="w-14 h-14 rounded-full bg-blue-100 flex items-center justify-center text-2xl">
+            👨‍⚕️
+          </div>
+          <div>
+            <h2 class="font-bold text-gray-800">Dr. <%= doctor.full_name %></h2>
+            <p class="text-blue-600 text-sm font-medium"><%= doctor.specialization %></p>
+          </div>
+        </div>
+
+        <div class="space-y-2 text-sm text-gray-600 mb-4">
+          <% if doctor.experience_years.present? && doctor.experience_years > 0 %>
+            <p>🎓 <%= doctor.experience_years %> years experience</p>
+          <% end %>
+          <% if doctor.consultation_fee.present? %>
+            <p>💰 Fee: <%= doctor.consultation_fee %></p>
+          <% end %>
+          <% if doctor.available_from.present? %>
+            <p>🕐 <%= doctor.available_from %> – <%= doctor.available_to %></p>
+          <% end %>
+          <p class="<%= doctor.available? ? 'text-green-600' : 'text-red-500' %> font-medium">
+            <%= doctor.available? ? '✅ Available' : '❌ Unavailable' %>
+          </p>
+        </div>
+
+        <div class="flex gap-2">
+          <%= link_to "View Profile", doctor_path(doctor),
+              class: "flex-1 text-center bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 text-sm font-medium" %>
+          <% if current_user.patient? %>
+            <%= link_to "Book", new_appointment_path(doctor_id: doctor.id),
+                class: "flex-1 text-center bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 text-sm font-medium" %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <div class="text-center py-16 text-gray-400">
+    <p class="text-5xl mb-4">👨‍⚕️</p>
+    <p class="text-lg">No doctors found.</p>
+  </div>
+<% end %>

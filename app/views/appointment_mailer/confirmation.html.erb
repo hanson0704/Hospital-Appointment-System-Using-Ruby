@@ -1,0 +1,14 @@
+<h2>Appointment Confirmed</h2>
+<p>Dear <%= @patient.full_name %>,</p>
+<p>Your appointment has been booked successfully.</p>
+
+<table>
+  <tr><td><strong>Token:</strong></td><td><%= @appointment.token %></td></tr>
+  <tr><td><strong>Doctor:</strong></td><td>Dr. <%= @doctor.full_name %></td></tr>
+  <tr><td><strong>Specialization:</strong></td><td><%= @doctor.specialization %></td></tr>
+  <tr><td><strong>Date & Time:</strong></td><td><%= @appointment.formatted_date %></td></tr>
+  <tr><td><strong>Reason:</strong></td><td><%= @appointment.reason %></td></tr>
+</table>
+
+<p>Please arrive 10 minutes before your scheduled time.</p>
+<p>— Hospital Appointment System</p>

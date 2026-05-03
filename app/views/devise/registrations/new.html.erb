@@ -1,0 +1,78 @@
+<div style="max-width: 480px; margin: 40px auto; font-family: sans-serif;">
+  <h2 style="margin-bottom: 20px;">Create Your Account</h2>
+
+  <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+
+    <% if resource.errors.any? %>
+      <div style="background:#fee2e2; border:1px solid #fca5a5; padding:12px; border-radius:6px; margin-bottom:16px; color:#991b1b;">
+        <% resource.errors.full_messages.each do |msg| %>
+          <p>• <%= msg %></p>
+        <% end %>
+      </div>
+    <% end %>
+
+    <!-- Name -->
+    <div style="margin-bottom:16px;">
+      <%= f.label :name, style: "display:block; font-weight:bold; margin-bottom:4px;" %>
+      <%= f.text_field :name,
+          autofocus: true,
+          autocomplete: "name",
+          placeholder: "Full name",
+          style: "width:100%; padding:8px; border:1px solid #ccc; border-radius:4px; box-sizing:border-box;" %>
+    </div>
+
+    <!-- Email -->
+    <div style="margin-bottom:16px;">
+      <%= f.label :email, style: "display:block; font-weight:bold; margin-bottom:4px;" %>
+      <%= f.email_field :email,
+          autocomplete: "email",
+          placeholder: "Email address",
+          style: "width:100%; padding:8px; border:1px solid #ccc; border-radius:4px; box-sizing:border-box;" %>
+    </div>
+
+    <!-- Phone -->
+    <div style="margin-bottom:16px;">
+      <%= f.label :phone, style: "display:block; font-weight:bold; margin-bottom:4px;" %>
+      <%= f.telephone_field :phone,
+          placeholder: "Phone number (optional)",
+          style: "width:100%; padding:8px; border:1px solid #ccc; border-radius:4px; box-sizing:border-box;" %>
+    </div>
+
+    <!-- Role -->
+    <div style="margin-bottom:16px;">
+      <%= f.label :role, style: "display:block; font-weight:bold; margin-bottom:4px;" %>
+      <%= f.select :role,
+          [["Patient", "patient"], ["Doctor", "doctor"]],
+          { prompt: "Select your role..." },
+          style: "width:100%; padding:8px; border:1px solid #ccc; border-radius:4px; box-sizing:border-box;" %>
+    </div>
+
+    <!-- Password -->
+    <div style="margin-bottom:16px;">
+      <%= f.label :password, style: "display:block; font-weight:bold; margin-bottom:4px;" %>
+      <% if @minimum_password_length %>
+        <em style="font-size:12px; color:#666;">(<%= @minimum_password_length %> characters minimum)</em>
+      <% end %>
+      <%= f.password_field :password,
+          autocomplete: "new-password",
+          placeholder: "Password",
+          style: "width:100%; padding:8px; border:1px solid #ccc; border-radius:4px; box-sizing:border-box; margin-top:4px;" %>
+    </div>
+
+    <!-- Password Confirmation -->
+    <div style="margin-bottom:24px;">
+      <%= f.label :password_confirmation, style: "display:block; font-weight:bold; margin-bottom:4px;" %>
+      <%= f.password_field :password_confirmation,
+          autocomplete: "new-password",
+          placeholder: "Confirm password",
+          style: "width:100%; padding:8px; border:1px solid #ccc; border-radius:4px; box-sizing:border-box;" %>
+    </div>
+
+    <%= f.submit "Sign up",
+        style: "width:100%; padding:10px; background:#1d4ed8; color:white; border:none; border-radius:4px; font-size:16px; cursor:pointer;" %>
+  <% end %>
+
+  <p style="margin-top:16px; text-align:center;">
+    Already have an account? <%= link_to "Log in", new_session_path(resource_name) %>
+  </p>
+</div>

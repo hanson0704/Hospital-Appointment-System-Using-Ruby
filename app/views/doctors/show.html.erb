@@ -1,0 +1,63 @@
+<div class="max-w-2xl mx-auto">
+  <div class="bg-white rounded-xl shadow p-8">
+
+    <!-- Header -->
+    <div class="flex items-center gap-6 mb-6 pb-6 border-b">
+      <div class="w-20 h-20 rounded-full bg-blue-100 flex items-center justify-center text-4xl">
+        👨‍⚕️
+      </div>
+      <div>
+        <h1 class="text-2xl font-bold text-gray-800">Dr. <%= @doctor.full_name %></h1>
+        <p class="text-blue-600 font-medium"><%= @doctor.specialization %></p>
+        <span class="inline-block mt-1 px-3 py-1 rounded-full text-xs font-semibold
+          <%= @doctor.available? ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' %>">
+          <%= @doctor.available? ? '✅ Available' : '❌ Not Available' %>
+        </span>
+      </div>
+    </div>
+
+    <!-- Details -->
+    <dl class="grid grid-cols-2 gap-4 mb-6">
+      <% if @doctor.qualification.present? %>
+        <div>
+          <dt class="text-xs text-gray-400 uppercase font-semibold">Qualification</dt>
+          <dd class="text-gray-800 mt-1"><%= @doctor.qualification %></dd>
+        </div>
+      <% end %>
+      <div>
+        <dt class="text-xs text-gray-400 uppercase font-semibold">Experience</dt>
+        <dd class="text-gray-800 mt-1"><%= @doctor.experience_years %> years</dd>
+      </div>
+      <% if @doctor.consultation_fee.present? %>
+        <div>
+          <dt class="text-xs text-gray-400 uppercase font-semibold">Consultation Fee</dt>
+          <dd class="text-gray-800 mt-1"><%= @doctor.consultation_fee %></dd>
+        </div>
+      <% end %>
+      <% if @doctor.available_from.present? %>
+        <div>
+          <dt class="text-xs text-gray-400 uppercase font-semibold">Working Hours</dt>
+          <dd class="text-gray-800 mt-1"><%= @doctor.available_from %> – <%= @doctor.available_to %></dd>
+        </div>
+      <% end %>
+    </dl>
+
+    <% if @doctor.bio.present? %>
+      <div class="mb-6">
+        <h3 class="text-sm font-semibold text-gray-400 uppercase mb-2">About</h3>
+        <p class="text-gray-700"><%= @doctor.bio %></p>
+      </div>
+    <% end %>
+
+    <!-- Actions -->
+    <div class="flex gap-3">
+      <% if current_user.patient? && @doctor.available? %>
+        <%= link_to "📅 Book Appointment", new_appointment_path(doctor_id: @doctor.id),
+            class: "flex-1 text-center bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 font-semibold" %>
+      <% end %>
+      <%= link_to "← Back to Doctors", doctors_path,
+          class: "px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm" %>
+    </div>
+
+  </div>
+</div>

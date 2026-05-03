@@ -1,0 +1,6 @@
+<h2>Appointment Cancelled</h2>
+<p>Dear <%= @patient.full_name %>,</p>
+<p>Your appointment (Token: <strong><%= @appointment.token %></strong>) with Dr. <%= @doctor.full_name %>
+   scheduled on <%= @appointment.formatted_date %> has been cancelled.</p>
+<p>Please book a new appointment if needed.</p>
+<p>— Hospital Appointment System</p>
